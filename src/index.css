@@ -131,6 +131,11 @@
 
   .site-v2 {
     font-family: Figtree, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   .site-v2 a:focus-visible,
@@ -145,14 +150,173 @@
     mix-blend-mode: overlay;
   }
 
-  .stage-cta:hover {
-    background: hsl(0 0% 96%);
+  .stage-scrim {
+    background:
+      linear-gradient(to right, hsl(0 0% 0% / 0.9) 0%, hsl(0 0% 0% / 0.55) 42%, hsl(0 0% 0% / 0.2) 72%, hsl(0 0% 0% / 0.28) 100%),
+      linear-gradient(to bottom, hsl(0 0% 0% / 0.4) 0%, transparent 28%, transparent 55%, hsl(0 0% 0% / 0.72) 100%);
   }
 
-  @keyframes v2-enter {
+  .stage-spotlight {
+    background: radial-gradient(
+      520px circle at var(--spot-x, 70%) var(--spot-y, 30%),
+      hsl(0 0% 100% / 0.11),
+      transparent 55%
+    );
+    mix-blend-mode: soft-light;
+    transition: opacity 400ms ease;
+  }
+
+  /* Soft handoff — keep right side open for the stage photo */
+  .stage-content-veil {
+    background:
+      linear-gradient(
+        to bottom,
+        hsl(0 0% 0% / 0) 0,
+        hsl(0 0% 0% / 0.4) 6rem,
+        hsl(0 0% 0% / 0.72) 14rem,
+        hsl(0 0% 0% / 0.82) 22rem,
+        hsl(0 0% 0% / 0.86)
+      ),
+      linear-gradient(
+        to right,
+        hsl(0 0% 0% / 0.55) 0%,
+        hsl(0 0% 0% / 0.25) 52%,
+        hsl(0 0% 0% / 0) 100%
+      );
+  }
+
+  .stage-backdrop {
+    will-change: transform;
+  }
+
+  .stage-cta {
+    box-shadow: 0 0 0 0 hsl(0 0% 100% / 0);
+  }
+
+  .stage-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px hsl(0 0% 0% / 0.45);
+  }
+
+  .stage-cta-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      hsl(0 0% 100% / 0.55) 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    transition: transform 550ms var(--ease-out-strong);
+  }
+
+  .stage-cta:hover .stage-cta-shine {
+    transform: translateX(120%);
+  }
+
+  .stage-heading {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.55rem;
+  }
+
+  .stage-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: hsl(var(--stage-mic));
+  }
+
+  @supports (animation-timeline: view()) {
+    .stage-heading::after {
+      animation: stage-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .stage-heading::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .stage-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: background-size 220ms var(--ease-out-strong), color 200ms ease;
+  }
+
+  .stage-link:hover {
+    background-size: 100% 1px;
+    color: hsl(0 0% 100%);
+  }
+
+  .stage-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    height: 2px;
+    width: 100%;
+    background: hsl(0 0% 100% / 0.08);
+  }
+
+  .stage-progress-bar {
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    background: hsl(var(--stage-mic));
+    will-change: transform;
+  }
+
+  .hero-in {
+    opacity: 0;
+    animation: stage-hero-in 700ms var(--ease-out-strong) forwards;
+  }
+
+  .hero-mask {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    animation: stage-hero-mask 900ms var(--ease-out-strong) 60ms forwards;
+  }
+
+  .scroll-section {
+    position: relative;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+
+  @supports (animation-timeline: view()) {
+    .scroll-reveal {
+      animation: stage-view-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .scroll-reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes stage-hero-in {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(18px);
     }
     to {
       opacity: 1;
@@ -160,33 +324,79 @@
     }
   }
 
-  @keyframes v2-enter-photo {
+  @keyframes stage-hero-mask {
     from {
-      opacity: 0;
-      transform: scale(1.03);
+      opacity: 0.2;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(18px);
     }
     to {
       opacity: 1;
-      transform: scale(1);
+      clip-path: inset(0 0 0 0);
+      transform: translateY(0);
     }
   }
 
-  .v2-enter {
-    opacity: 0;
-    animation: v2-enter 560ms var(--ease-out-strong) forwards;
+  @keyframes stage-view-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(48px) scale(0.985);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
   }
 
-  .v2-enter-photo {
-    opacity: 0;
-    animation: v2-enter-photo 1100ms var(--ease-out-strong) forwards;
+  @keyframes stage-rule {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes stage-backdrop-scroll {
+    from {
+      transform: scale(1.12) translateY(0);
+      filter: brightness(1.05);
+    }
+    to {
+      transform: scale(1) translateY(-14%);
+      filter: brightness(0.85);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .v2-enter,
-    .v2-enter-photo {
-      animation: none;
+    .stage-backdrop,
+    .hero-in,
+    .hero-mask,
+    .scroll-reveal,
+    .stage-heading::after {
+      animation: none !important;
       opacity: 1;
       transform: none;
+      clip-path: none;
+      filter: none;
+    }
+
+    .stage-spotlight {
+      display: none;
+    }
+
+    .stage-progress-bar {
+      transition: none;
+    }
+
+    .stage-cta:hover {
+      transform: none;
+    }
+
+    .group:hover h3 {
+      transform: none !important;
     }
   }
 }

@@ -44,7 +44,7 @@ const AboutSection = () => {
         </div>
         <div className="min-w-0 flex-1 space-y-3 text-center sm:text-left">
           <p className="text-sm font-medium text-foreground leading-relaxed">
-            Hi, I'm Brian — embedded software engineer and second-year computer science student. I'm at Nokia's Ottawa office this term; if you're in the area, say hi!
+            Hi, I'm Brian, firmware engineer and third-year computer science student. I'm at Nokia's Ottawa office this term; if you're in the area, say hi!
           </p>
           <p className="text-sm font-medium text-foreground leading-relaxed">
             Outside of work I'm a singer and songwriter (still working on it), ex-varsity athlete, and current running enthusiast.

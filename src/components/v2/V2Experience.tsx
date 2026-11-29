@@ -1,73 +1,114 @@
-import { currentExperience, previousExperience } from "@/data/experience";
+import { motion, useReducedMotion } from "motion/react";
+import { currentExperience, previousExperience, type ExperienceItem } from "@/data/experience";
 
-const ExperienceRow = ({
-  title,
-  description,
-  logo,
-  delay,
-  featured,
+const ease = [0.23, 1, 0.32, 1] as const;
+
+const Row = ({
+  item,
+  index,
 }: {
-  title: string;
-  description: string;
-  logo?: string;
-  delay: number;
-  featured?: boolean;
-}) => (
-  <article
-    className={`v2-enter group flex items-start gap-3 rounded-lg border px-3 py-3 backdrop-blur-md transition-[background-color,border-color,transform] duration-200 ${
-      featured
-        ? "border-white/20 bg-white/[0.08]"
-        : "border-white/10 bg-black/30 hover:border-white/18 hover:bg-black/40"
-    }`}
-    style={{
-      animationDelay: `${delay}ms`,
-      transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
-    }}
-  >
-    {logo && (
-      <div className="mt-0.5 flex h-9 w-11 shrink-0 items-center justify-center overflow-hidden rounded bg-white/10">
-        <img src={logo} alt="" className="max-h-full max-w-full object-contain" />
+  item: ExperienceItem;
+  index: number;
+}) => {
+  const reduce = useReducedMotion();
+  const fromLeft = index % 2 === 0;
+
+  return (
+    <motion.article
+      className="group border-b border-white/10 py-7"
+      initial={
+        reduce
+          ? false
+          : { opacity: 0, x: fromLeft ? -56 : 56, y: 28, filter: "blur(8px)" }
+      }
+      whileInView={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.7, delay: (index % 4) * 0.07, ease }}
+      whileHover={reduce ? undefined : { x: 8 }}
+    >
+      <div className="flex items-end justify-between gap-6">
+        <div className="min-w-0">
+          <h3 className="text-xl font-medium tracking-tight text-white md:text-2xl">
+            {item.role}
+          </h3>
+          <p className="mt-1 text-sm text-white/45">{item.place}</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/60">
+            {item.description}
+          </p>
+        </div>
+        {item.logo && (
+          <div
+            className="mb-[-0.2rem] flex h-11 w-[4.5rem] shrink-0 items-end justify-end opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+            aria-hidden
+          >
+            <img
+              src={item.logo}
+              alt=""
+              className="max-h-9 max-w-full object-contain object-right"
+            />
+          </div>
+        )}
       </div>
-    )}
-    <div className="min-w-0">
-      <h2 className="text-sm font-medium tracking-tight text-white">{title}</h2>
-      <p className="mt-0.5 text-[0.8125rem] leading-relaxed text-white/60">{description}</p>
-    </div>
-  </article>
-);
+    </motion.article>
+  );
+};
 
 const V2Experience = () => {
-  return (
-    <div className="w-full">
-      <p
-        className="v2-enter text-[0.7rem] font-medium uppercase tracking-[0.16em] text-white/45"
-        style={{ animationDelay: "60ms" }}
-      >
-        Currently
-      </p>
-      <div className="mt-2 space-y-2">
-        {currentExperience.map((item, i) => (
-          <ExperienceRow
-            key={item.title}
-            {...item}
-            featured={i === 0}
-            delay={100 + i * 55}
-          />
-        ))}
-      </div>
+  const reduce = useReducedMotion();
+  let n = 0;
 
-      <p
-        className="v2-enter mt-8 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-white/45"
-        style={{ animationDelay: "220ms" }}
-      >
-        Previously
-      </p>
-      <div className="mt-2 space-y-2">
-        {previousExperience.map((item, i) => (
-          <ExperienceRow key={item.title} {...item} delay={260 + i * 55} />
-        ))}
+  return (
+    <section id="experience" className="scroll-section px-6 py-28 sm:px-10 lg:px-12 lg:py-36">
+      <div className="mr-auto max-w-2xl lg:max-w-3xl">
+        <motion.h2
+          className="text-sm font-medium uppercase tracking-[0.14em] text-white/45"
+          initial={reduce ? false : { opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.8 }}
+          transition={{ duration: 0.65, ease }}
+        >
+          Experience
+        </motion.h2>
+
+        <motion.div
+          className="mt-4 h-px origin-left bg-[hsl(var(--stage-mic))]"
+          initial={reduce ? false : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 1 }}
+          transition={{ duration: 0.8, ease }}
+        />
+
+        <motion.p
+          className="mt-12 text-sm text-white/40"
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease }}
+        >
+          Currently
+        </motion.p>
+        <div className="mt-2">
+          {currentExperience.map((item) => (
+            <Row key={item.role} item={item} index={n++} />
+          ))}
+        </div>
+
+        <motion.p
+          className="mt-16 text-sm text-white/40"
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease }}
+        >
+          Previously
+        </motion.p>
+        <div className="mt-2">
+          {previousExperience.map((item) => (
+            <Row key={item.role} item={item} index={n++} />
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
