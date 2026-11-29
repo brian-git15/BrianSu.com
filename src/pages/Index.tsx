@@ -35,9 +35,9 @@ const Index = () => {
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 28, mass: 0.35 });
 
-  const photoY = useTransform(smooth, [0, 1], ["0%", "-18%"]);
-  const photoScale = useTransform(smooth, [0, 1], [1.06, 1]);
-  const photoBright = useTransform(smooth, [0, 0.35, 1], [0.95, 0.82, 0.62]);
+  const photoY = useTransform(smooth, [0, 1], ["0%", "-10%"]);
+  const photoScale = useTransform(smooth, [0, 1], [1, 0.97]);
+  const photoBright = useTransform(smooth, [0, 0.35, 1], [0.92, 0.8, 0.6]);
   const photoFilter = useTransform(photoBright, (v) => `brightness(${v})`);
   const heroOpacity = useTransform(smooth, [0, 0.18], [1, 0]);
   const heroY = useTransform(smooth, [0, 0.22], [0, -80]);
@@ -62,11 +62,14 @@ const Index = () => {
       onPointerMove={onPointerMove}
       style={{ ["--spot-x" as string]: "70%", ["--spot-y" as string]: "30%" }}
     >
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
+      <div
+        className="pointer-events-none fixed inset-0 flex items-center justify-end overflow-hidden bg-black"
+        aria-hidden
+      >
         <motion.img
           src="/image.jpg"
           alt=""
-          className="absolute inset-0 h-[120%] w-full object-cover object-[40%_28%] sm:object-[44%_24%] lg:object-[46%_20%]"
+          className="stage-photo relative mr-0"
           style={
             reduce
               ? undefined
