@@ -144,6 +144,23 @@
     outline-offset: 3px;
   }
 
+  /* Native-res cap — never upscale past the file; empty areas stay black */
+  .stage-photo {
+    width: auto;
+    height: auto;
+    max-width: min(72vw, 1170px);
+    max-height: min(100svh, 1702px);
+    object-fit: contain;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
   .stage-grain {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
     background-size: 180px 180px;
@@ -152,8 +169,8 @@
 
   .stage-scrim {
     background:
-      linear-gradient(to right, hsl(0 0% 0% / 0.9) 0%, hsl(0 0% 0% / 0.55) 42%, hsl(0 0% 0% / 0.2) 72%, hsl(0 0% 0% / 0.28) 100%),
-      linear-gradient(to bottom, hsl(0 0% 0% / 0.4) 0%, transparent 28%, transparent 55%, hsl(0 0% 0% / 0.72) 100%);
+      linear-gradient(to right, hsl(0 0% 0% / 0.92) 0%, hsl(0 0% 0% / 0.6) 38%, hsl(0 0% 0% / 0.22) 68%, hsl(0 0% 0% / 0.45) 100%),
+      linear-gradient(to bottom, hsl(0 0% 0% / 0.45) 0%, transparent 30%, transparent 58%, hsl(0 0% 0% / 0.78) 100%);
   }
 
   .stage-spotlight {
