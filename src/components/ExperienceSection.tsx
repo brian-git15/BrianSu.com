@@ -1,30 +1,5 @@
 import GlassCard from "@/components/GlassCard";
-
-const currExperiances = [
-  {
-    title: "DSP Firmware Engineer @ Nokia (prev Infinera)",
-    description: "I make class 1M Lasers",
-    logo: "/nokia_logo.jpg",
-  },
-  {
-    title: "CS @ Uwaterloo",
-    description: "Honours Computer Science Specialized in Digital Hardware",
-    logo: "/waterloo_logo.jpg",
-  },
-];
-
-const prevExperiances = [
-  {
-    title: "Embedded SWE @ Nokia",
-    description: "Building a data analytics tool for the TCAM chip and compiler bitfield testbench",
-    logo: "/nokia_logo.jpg",
-  },
-  {
-    title: "SWE @ Airfairness",
-    description: "Slaying flight delays with AI, built the backend for +2000 users",
-    logo: "/airfairness_logo.jpg",
-  },
-];
+import { currentExperience, previousExperience } from "@/data/experience";
 
 const ExperienceSection = () => {
   return (
@@ -34,7 +9,7 @@ const ExperienceSection = () => {
       </div>
 
       <div className="grid w-full gap-3 mt-2">
-        {currExperiances.map((project) => (
+        {currentExperience.map((project) => (
           <GlassCard
             key={project.title}
             className="group flex cursor-pointer items-center justify-between transition-transform hover:-translate-y-0.5"
@@ -62,7 +37,7 @@ const ExperienceSection = () => {
         <span className="text-2xl font-bold">Previously</span>
       </div>
       <div className="grid w-full gap-3 mt-2">
-        {prevExperiances.map((project) => (
+        {previousExperience.map((project) => (
           <GlassCard
             key={project.title}
             className="group flex cursor-pointer items-center justify-between transition-transform hover:-translate-y-0.5"

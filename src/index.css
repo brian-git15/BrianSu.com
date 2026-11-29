@@ -1,11 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
+    /* Stage / V2 tokens */
+    --stage-bg: 0 0% 4%;
+    --stage-mic: 0 72% 46%;
+    --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+
     --background: 220 20% 97%;
     --foreground: 220 20% 10%;
 
@@ -96,7 +99,12 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    font-family: Figtree, "Segoe UI", sans-serif;
+  }
+
+  .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
   }
 }
 
@@ -119,5 +127,276 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid hsl(var(--glass-border));
+  }
+
+  .site-v2 {
+    font-family: Figtree, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .site-v2 a:focus-visible,
+  .site-v2 button:focus-visible {
+    outline: 2px solid hsl(var(--stage-mic));
+    outline-offset: 3px;
+  }
+
+  .stage-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    mix-blend-mode: overlay;
+  }
+
+  .stage-scrim {
+    background:
+      linear-gradient(to right, hsl(0 0% 0% / 0.9) 0%, hsl(0 0% 0% / 0.55) 42%, hsl(0 0% 0% / 0.2) 72%, hsl(0 0% 0% / 0.28) 100%),
+      linear-gradient(to bottom, hsl(0 0% 0% / 0.4) 0%, transparent 28%, transparent 55%, hsl(0 0% 0% / 0.72) 100%);
+  }
+
+  .stage-spotlight {
+    background: radial-gradient(
+      520px circle at var(--spot-x, 70%) var(--spot-y, 30%),
+      hsl(0 0% 100% / 0.11),
+      transparent 55%
+    );
+    mix-blend-mode: soft-light;
+    transition: opacity 400ms ease;
+  }
+
+  /* Soft handoff — keep right side open for the stage photo */
+  .stage-content-veil {
+    background:
+      linear-gradient(
+        to bottom,
+        hsl(0 0% 0% / 0) 0,
+        hsl(0 0% 0% / 0.4) 6rem,
+        hsl(0 0% 0% / 0.72) 14rem,
+        hsl(0 0% 0% / 0.82) 22rem,
+        hsl(0 0% 0% / 0.86)
+      ),
+      linear-gradient(
+        to right,
+        hsl(0 0% 0% / 0.55) 0%,
+        hsl(0 0% 0% / 0.25) 52%,
+        hsl(0 0% 0% / 0) 100%
+      );
+  }
+
+  .stage-backdrop {
+    will-change: transform;
+  }
+
+  .stage-cta {
+    box-shadow: 0 0 0 0 hsl(0 0% 100% / 0);
+  }
+
+  .stage-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px hsl(0 0% 0% / 0.45);
+  }
+
+  .stage-cta-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      hsl(0 0% 100% / 0.55) 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    transition: transform 550ms var(--ease-out-strong);
+  }
+
+  .stage-cta:hover .stage-cta-shine {
+    transform: translateX(120%);
+  }
+
+  .stage-heading {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.55rem;
+  }
+
+  .stage-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: hsl(var(--stage-mic));
+  }
+
+  @supports (animation-timeline: view()) {
+    .stage-heading::after {
+      animation: stage-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .stage-heading::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .stage-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: background-size 220ms var(--ease-out-strong), color 200ms ease;
+  }
+
+  .stage-link:hover {
+    background-size: 100% 1px;
+    color: hsl(0 0% 100%);
+  }
+
+  .stage-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    height: 2px;
+    width: 100%;
+    background: hsl(0 0% 100% / 0.08);
+  }
+
+  .stage-progress-bar {
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    background: hsl(var(--stage-mic));
+    will-change: transform;
+  }
+
+  .hero-in {
+    opacity: 0;
+    animation: stage-hero-in 700ms var(--ease-out-strong) forwards;
+  }
+
+  .hero-mask {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    animation: stage-hero-mask 900ms var(--ease-out-strong) 60ms forwards;
+  }
+
+  .scroll-section {
+    position: relative;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+
+  @supports (animation-timeline: view()) {
+    .scroll-reveal {
+      animation: stage-view-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .scroll-reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes stage-hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes stage-hero-mask {
+    from {
+      opacity: 0.2;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes stage-view-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(48px) scale(0.985);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes stage-rule {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes stage-backdrop-scroll {
+    from {
+      transform: scale(1.12) translateY(0);
+      filter: brightness(1.05);
+    }
+    to {
+      transform: scale(1) translateY(-14%);
+      filter: brightness(0.85);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage-backdrop,
+    .hero-in,
+    .hero-mask,
+    .scroll-reveal,
+    .stage-heading::after {
+      animation: none !important;
+      opacity: 1;
+      transform: none;
+      clip-path: none;
+      filter: none;
+    }
+
+    .stage-spotlight {
+      display: none;
+    }
+
+    .stage-progress-bar {
+      transition: none;
+    }
+
+    .stage-cta:hover {
+      transform: none;
+    }
+
+    .group:hover h3 {
+      transform: none !important;
+    }
   }
 }
